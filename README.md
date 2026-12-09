@@ -6,7 +6,8 @@ A plain HTML/CSS one-page portfolio. No build step: edit the files and push.
 
 - **Text and projects:** `index.html`. Every spot you will likely want to change is marked with an `<!-- EDIT: ... -->` comment.
 - **Add a project:** copy one `<article class="card">...</article>` block in the Projects section and change its text.
-- **Colors and fonts:** the variables at the top of `style.css` (light theme first, dark theme below it).
+- **Colors and fonts:** the variables at the top of `style.css`.
+- **After changing `style.css`:** bump the `?v=` number on the stylesheet link in `index.html`, so visitors never get an old cached stylesheet with new HTML.
 
 ## Publishing
 

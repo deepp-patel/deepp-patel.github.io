@@ -108,7 +108,9 @@ svg text { font-family: var(--mono); }
 .fig-magnet text.on-n { fill: var(--panel); }
 .fig-text text { font-size: 11px; letter-spacing: 0.08em; fill: var(--panel-ink); opacity: 0.6; }
 
-.hero-bio-col { padding: 12px 0 0 32px; }
+.hero-bio-col { padding: 12px 0 0 32px; min-width: 0; }
+.hero-name-col, .hero-bio-col { min-width: 0; }
+.hero-bio { overflow-wrap: break-word; }
 .hero-bio { font-size: 44px; line-height: 1.08; letter-spacing: -0.032em; }
 .hero-bio p + p { margin-top: 14px; }
 .hero-bio .soft { color: var(--muted); }
@@ -250,8 +252,10 @@ footer.container { margin-top: 160px; padding-bottom: 64px; }
 .js-ready .hero-figure { clip-path: inset(0 0 100% 0); animation: uncover 900ms var(--ease) 250ms forwards; }
 .js-ready .fig-lines path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2200ms var(--ease) 600ms forwards; }
 
-.js-ready .banner .draw > * { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.js-ready .banner.in-view .draw > * { transition: stroke-dashoffset 1800ms var(--ease); stroke-dashoffset: 0; }
+.js-ready .banner .draw path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.js-ready .banner.in-view .draw path { transition: stroke-dashoffset 1800ms var(--ease); stroke-dashoffset: 0; }
+.js-ready .banner:not(.in-view) .draw > :not(path), .js-ready .banner:not(.in-view) .draw marker { opacity: 0; }
+.js-ready .banner.in-view .draw > :not(path) { animation: fadein 1200ms ease-out both; }
 .js-ready .banner .labels { opacity: 0; transition: opacity 600ms ease-out 1200ms; }
 .js-ready .banner.in-view .labels { opacity: 1; }
 
@@ -270,21 +274,24 @@ footer.container { margin-top: 160px; padding-bottom: 64px; }
 @keyframes uncover { to { clip-path: inset(0 0 0 0); } }
 @keyframes rise { to { transform: none; } }
 @keyframes fade { to { opacity: 1; } }
+@keyframes fadein { from { opacity: 0; } }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 
 /* =========================================================
    Responsive
    ========================================================= */
-@media (max-width: 1180px) {
-  .hero { grid-template-columns: 56px minmax(200px, max-content) 360px 1fr; }
-  .hero-figure { width: 360px; height: 475px; }
-  .name-rail { min-height: 475px; }
-  .hero { min-height: 500px; }
+@media (max-width: 1319px) {
+  .hero { grid-template-columns: 56px 380px 1fr; grid-template-rows: auto 1fr; min-height: 0; }
+  .name-rail { grid-column: 1; grid-row: 1 / span 2; min-height: 500px; }
+  .hero-figure { grid-column: 2; grid-row: 1 / span 2; width: 380px; height: 500px; }
+  .hero-name-col { grid-column: 3; grid-row: 1; padding: 8px 0 0 32px; gap: 20px; justify-content: flex-start; }
+  .hero-links { flex-direction: row; gap: 20px; }
+  .hero-bio-col { grid-column: 3; grid-row: 2; padding: 32px 0 0 32px; }
   .hero-bio { font-size: 34px; }
 }
 
 @media (max-width: 960px) {
-  .hero { grid-template-columns: 44px 1fr; column-gap: 16px; row-gap: 24px; min-height: 0; }
+  .hero { grid-template-columns: 44px 1fr; grid-template-rows: auto auto auto; column-gap: 16px; row-gap: 24px; min-height: 0; }
   .name-rail { grid-column: 1; grid-row: 1 / span 3; min-height: 100%; }
   .hero-name-col { grid-column: 2; grid-row: 1; padding: 8px 0 0; gap: 20px; }
   .hero-links { flex-direction: row; gap: 20px; }
