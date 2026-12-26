@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>If you drop an organism into a world it's never seen, can it learn? | Deep Patel</title>
+<meta name="description" content="A simulated organism starts with a blank memory and learns where to find food.">
+<meta property="og:title" content="If you drop an organism into a world it's never seen, can it learn? | Deep Patel">
+<meta property="og:description" content="A simulated organism starts with a blank memory and learns where to find food.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://deeplabs.me/organism/">
+<meta property="og:image" content="https://deeplabs.me/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://deeplabs.me/organism/">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Deep Patel" href="/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&display=swap">
+<link rel="stylesheet" href="/site.css?v=20">
+</head>
+<body>
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="top" aria-label="Main"><a href="/">Deep Patel</a><span><a href="/#failure-modes">Failure modes</a><a href="/#thought-experiments">Thought experiments</a><a href="mailto:hello@deeplabs.me">Email</a></span></nav>
+<main id="text">
+<header class="grid title"><div><h1>If you drop an organism into a world it's never seen, can it learn?</h1><p class="a">Yes. It got a lot better when I let its old memories fade.</p></div><p class="d soft">December 2026, 6 minute read</p></header>
+<section class="grid part"><h2>The question</h2><div class="t"><p>I wanted to know if an organism with an empty memory can learn a world just by living in it. It gets one life, nobody tells it the right answer, and it never gets to start over. Ordinary neural networks struggle with this. They often fail to learn from a single stream of experience as it comes,<a class="ref" href="#ref-1" aria-label="Reference 1">[1]</a> and if they have to keep learning new things, they slowly get worse at learning.<a class="ref" href="#ref-2" aria-label="Reference 2">[2]</a></p></div></section>
+<section class="grid part"><h2>The world</h2><div class="t"><p>There are six bushes and only one has berries. Every so often the berries move to another bush. There's a lookout where the organism can see every bush, and a nest where it sometimes falls asleep and sees nothing. At a bush, it only sees that bush.</p>
+<p>It doesn't know any of this at the start. It can move around, it can plan two steps ahead, and it wants to eat. Everything else it has to learn.</p>
+<table><thead><tr><th>Setting</th><th>Value</th></tr></thead><tbody><tr><td>Berries move</td><td>1 step in 10</td></tr><tr><td>Where they go</td><td>Two bushes along 75% of the time, otherwise anywhere</td></tr><tr><td>Falls asleep</td><td>6% chance each step it's awake, for 2 to 6 steps</td></tr><tr><td>Ends up somewhere it didn't choose</td><td>About 4% of moves</td></tr><tr><td>Length of a life</td><td>3,000 steps</td></tr><tr><td>Lives in each test</td><td>200</td></tr></tbody></table>
+<p class="cap"><b>Table 1.</b> The world. The organism isn't told any of these numbers.</p>
+<p>To score it, I ran the same organism with perfect knowledge of the world. That one eats on 78% of the steps it's awake. I count that as 100%.</p></div></section>
+<section class="grid part"><h2>How it learns</h2><div class="t"><p>The organism keeps a belief, which is how likely it thinks each bush is to have the berries. It also keeps a memory, which is a table counting how often the berries went from one bush to another. There's an old idea that brains build their picture of the world like this, by keeping track of what usually happens.<a class="ref" href="#ref-3" aria-label="Reference 3">[3]</a> After every step it uses the memory to update the belief:</p>
+<p class="eqn"><span>belief(k) &prop; how well k fits what it sees &times; &sum;<sub>j</sub> old belief(j) &times; chance of j&rarr;k</span><span class="soft">(1)</span></p>
+<p>Then it adds what it thinks just happened back into the memory:</p>
+<p class="eqn"><span>memory(j&rarr;k) increases by the chance they just went j&rarr;k</span><span class="soft">(2)</span></p>
+<p>If it saw the berries move, that chance is close to 1 and it learned something real. If it didn't, it spreads one count across all of its guesses.</p></div></section>
+<section class="grid part"><h2>Two of them, live</h2><div class="t"><p>These two are running in your browser right now. They have the same brain and the same world. One keeps every memory at full strength. In the other, old memories fade.</p>
+<p>Each row is a bush. Darker means the organism is more sure the berries are there. The red line is where they really are.</p></div></section>
+<div class="grid"><figure id="life"><div class="pair"><div><h3>Remembers everything</h3><canvas role="img" aria-label="Where the organism that never forgets thinks the berries are"></canvas><p class="read soft o"></p></div><div><h3>Old memories fade</h3><canvas role="img" aria-label="Where the organism with fading memory thinks the berries are"></canvas><p class="read soft o"></p></div></div><div class="ctl"><button class="play" type="button">Pause</button><button class="new" type="button">New lives</button><span class="soft">Speed</span><button type="button" data-v="12">Slow</button><button type="button" data-v="90">Fast</button><button type="button" data-v="600">Whole life</button></div><figcaption><b>Figure 1.</b> What each organism believes, step by step. Runs in your browser in JavaScript.</figcaption></figure></div>
+<section class="grid part"><h2>Where it failed</h2><div class="t"><p>My first organisms stalled at about half. Most of the time the organism can't see the berries, so it guesses where they went. With Equation 2, it then learns from that guess as if it had seen it.</p>
+<p>Early guesses are bad, because it doesn't know anything yet. They went into memory at full strength and stayed there, and every later guess was built on them. By the end it was getting 55% of what it could have. In 38% of the lives it finished under half.</p></div></section>
+<section class="grid part"><h2>Letting old memories fade</h2><div class="t"><p>So I made old memories fade. Before adding a new memory about bush j, the organism shrinks everything it already remembers about that bush:</p>
+<p class="eqn"><span>memory(j&rarr;k) &times; (1 &minus; belief(j) &divide; N)</span><span class="soft">(3)</span></p>
+<p>N is about how many new memories it takes for an old one to lose most of its weight. I used 50. It's close to a known method called online EM, for learning about something that moves around where you can't see it. That one can let old evidence fade too.<a class="ref" href="#ref-4" aria-label="Reference 4">[4]</a></p>
+<p>It went from 55% to 91%. Out of 200 lives, none finished under half.</p></div></section>
+<div class="grid"><figure id="average"><div class="f p"><svg role="img" aria-label="Average score over a life. The organism that remembers everything levels off near 55 percent. The one whose memories fade reaches 91 percent."></svg></div><figcaption><b>Figure 2.</b> Average of 200 lives each, compared to an organism that knows everything. The black line shows how old the two organisms in Figure 1 are. Simulated in Python, plotted in JavaScript.</figcaption></figure></div>
+<section class="grid part"><h2>How fast to forget</h2><div class="t"><p>I ran it again with different values of N, in case 50 was just lucky. Anything from 10 to 50 gets above 90%, and the best is around 20 to 35. Forget faster than that and it throws away good memories. Forget slower and the bad early guesses hang around, so by 400 it's most of the way back to never forgetting.</p>
+<p>Models of memory in the brain have the same trade-off. Connections that change easily are good at storing new memories and bad at keeping old ones. One proposed way around it is to store each memory at several speeds at once.<a class="ref" href="#ref-5" aria-label="Reference 5">[5]</a></p></div></section>
+<div class="grid"><figure id="sweep"><div class="f p"><svg role="img" aria-label="Score at the end of a life against how many new memories it takes for an old one to fade. It peaks at about 92 percent around 20 to 35 and falls to 61 percent at 400. Never forgetting gives 55 percent."></svg></div><p class="read soft">Move or drag across the chart to read it.</p><figcaption><b>Figure 3.</b> Score over the last 500 steps, for 200 lives at each of nine speeds of forgetting. Simulated in Python, plotted in JavaScript.</figcaption></figure></div>
+<section class="grid part"><h2>What it learned</h2><div class="t"><p>I can also look inside the memory. This is what each organism thinks about how the berries move, after 100, 1,000 and 3,000 steps.</p>
+<p>The one with fading memories works out that berries mostly stay where they are. The one that remembers everything only learned that for two or three bushes, and never sorted out the rest.</p></div></section>
+<div class="grid"><figure><img src="/img/memory.webp" alt="Seven small grids. The top row stays mostly gray. The bottom row turns into a dark diagonal, close to the real pattern on the right." width="2000" height="1033" loading="lazy"><figcaption><b>Figure 4.</b> Top: remembers everything. Bottom: old memories fade. Right: the real rule. Rows are where the berries were, columns are where they go next, and darker means more likely. Simulated in JavaScript, drawn with Matplotlib.</figcaption></figure></div>
+<section class="grid part"><h2>When fading makes it worse</h2><div class="t"><p>I also ran a careful organism that never learns from a guess. It only learns when it saw where the berries went.</p>
+<table><thead><tr><th>Learns from</th><th>Remembers all</th><th>Memories fade</th></tr></thead><tbody><tr><td>Its own guesses</td><td>55%</td><td>91%</td></tr><tr><td>Only what it saw</td><td>83%</td><td>80%</td></tr></tbody></table>
+<p class="cap"><b>Table 2.</b> Score over the last 500 steps, 200 lives each.</p>
+<p>The careful one has no bad guesses to clean up, so fading only makes it lose good ones. The one that guesses and fades still does better, because it gets a lot more to learn from.</p></div></section>
+<section class="grid part"><h2>Changing the rule</h2><div class="t"><p>I also checked what happens when the world changes. I let them live 6,000 steps, and halfway through I changed how the berries move, from two bushes along to one bush back.</p>
+<p>It made almost no difference. The fading one scored 92% over the next 300 steps, the same as when nothing changed. The berries only move about one step in ten, so knowing that they mostly stay put is worth more than knowing where they go.</p></div></section>
+<section class="grid part"><h2>Conclusion</h2><div class="t"><p>An organism that learns from its own guesses and never forgets doesn't work, because it can't tell its early mistakes from things it saw. Forgetting fixes that here. It doesn't show that forgetting always helps, and Table 2 has a case where it hurts.</p>
+<p>The world is also tiny, and I built the planning in myself. The organism doesn't understand what it's doing.</p></div></section>
+<section class="grid part"><h2>Still open</h2><div class="t"><p>I want to try a world that changes often enough for old knowledge to hurt.</p></div></section>
+<section class="grid part"><h2>References</h2><div class="t"><ol class="refs"><li id="ref-1">M. Elsayed, E. S. Lupu, G. Vasan and A. R. Mahmood, "Streaming deep reinforcement learning finally works," arXiv:2410.14606 (2024). <a href="https://doi.org/10.48550/arXiv.2410.14606">doi.org/10.48550/arXiv.2410.14606</a></li><li id="ref-2">S. Dohare, J. F. Hernandez-Garcia, Q. Lan, P. Rahman, A. R. Mahmood and R. S. Sutton, "Loss of plasticity in deep continual learning," <i>Nature</i> 632, 768&ndash;774 (2024). <a href="https://doi.org/10.1038/s41586-024-07711-7">doi.org/10.1038/s41586-024-07711-7</a></li><li id="ref-3">H. B. Barlow, "Unsupervised learning," <i>Neural Computation</i> 1(3), 295&ndash;311 (1989). <a href="https://doi.org/10.1162/neco.1989.1.3.295">doi.org/10.1162/neco.1989.1.3.295</a></li><li id="ref-4">G. Mongillo and S. Den&egrave;ve, "Online learning with hidden Markov models," <i>Neural Computation</i> 20(7), 1706&ndash;1716 (2008). <a href="https://doi.org/10.1162/neco.2008.10-06-351">doi.org/10.1162/neco.2008.10-06-351</a></li><li id="ref-5">M. K. Benna and S. Fusi, "Computational principles of synaptic memory consolidation," <i>Nature Neuroscience</i> 19(12), 1697&ndash;1706 (2016). <a href="https://doi.org/10.1038/nn.4401">doi.org/10.1038/nn.4401</a></li></ol></div></section>
+</main>
+<footer class="grid end"><p class="soft">I used AI to help check the results. If you want to collaborate or you find a mistake, <a href="mailto:hello@deeplabs.me">email me</a>.</p>
+<p class="n"><span class="soft">Next</span><br><a href="/rocket/">How do you hold nuclear fuel that's too hot for any material?</a></p></footer>
+<script src="/js/data.js?v=20"></script>
+<script src="/js/organism.js?v=20"></script>
+<script src="/js/site.js?v=20"></script>
+</body>
+</html>
