@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How do you hold nuclear fuel that's too hot for any material? | Deep Patel</title>
+<meta name="description" content="A plasma-core nuclear rocket, and five ways to hold its fuel.">
+<meta property="og:title" content="How do you hold nuclear fuel that's too hot for any material? | Deep Patel">
+<meta property="og:description" content="A plasma-core nuclear rocket, and five ways to hold its fuel.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://deeplabs.me/rocket/">
+<meta property="og:image" content="https://deeplabs.me/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://deeplabs.me/rocket/">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Deep Patel" href="/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&display=swap">
+<link rel="stylesheet" href="/site.css?v=18">
+</head>
+<body>
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="top" aria-label="Main"><a href="/">Deep Patel</a><span><a href="/#failure-modes">Failure modes</a><a href="/#thought-experiments">Thought experiments</a><a href="mailto:hello@deeplabs.me">Email</a></span></nav>
+<main id="text">
+<header class="grid title"><div><h1>How do you hold nuclear fuel that's too hot for any material?</h1><p class="a">I went through five ways. One of them works, but only while the fuel is still liquid.</p></div><p class="d soft">December 2026, 6 minute read</p></header>
+<section class="grid part"><h2>The idea</h2><div class="t"><p>Solid nuclear fuel melts at around 3,000 K. That caps a nuclear rocket at about 1,000 seconds of specific impulse, which is how long one kilogram of propellant can push with one kilogram of force.</p>
+<p>I wanted to let the fuel melt, boil and turn into plasma at about 50,000 K. Hydrogen flows past it, soaks up its light and leaves out the back. Nothing solid can touch fuel that hot, so something else has to hold it. I went through five ways to do that.</p></div></section>
+<section class="grid part"><h2>How I modeled it</h2><div class="t"><p>These are textbook formulas and a few small simulations. I haven't used any real reactor software yet.</p>
+<table><thead><tr><th>Setting</th><th>Value</th></tr></thead><tbody><tr><td>Power</td><td>100 MW</td></tr><tr><td>Fuel</td><td>Uranium plasma, 50,000 K, 1,000 atm</td></tr><tr><td>Propellant</td><td>Hydrogen, 10,000 to 50,000 K, 100 atm</td></tr><tr><td>Fuel in the engine</td><td>1 kg to start with</td></tr><tr><td>Nozzle</td><td>Perfect, into a vacuum</td></tr></tbody></table>
+<p class="cap"><b>Table 1.</b> The engine. The fuel is at a higher pressure than the hydrogen, so the field has to hold the difference.</p>
+<p>Just holding the pressure sets how strong the magnets have to be:</p>
+<p class="eqn"><span>B = &radic;<span class='root'>2 &mu;<sub>0</sub> &times; pressure</span></span><span class="soft">(1)</span></p>
+<p>For 1,000 atmospheres that's 16 tesla, and that's the best case.</p></div></section>
+<section class="grid part"><h2>1. Magnetic bottle</h2><div class="t"><p>Make the magnetic field stronger at both ends and most of the plasma bounces back toward the middle. The particles that fly straight along the field don't. If the ends are R times stronger than the middle, the share that gets out on the first pass is<a class="ref" href="#ref-1" aria-label="Reference 1">[1]</a></p>
+<p class="eqn"><span>lost = 1 &minus; &radic;<span class='root'>1 &minus; 1 &divide; R</span></span><span class="soft">(2)</span></p>
+<table><thead><tr><th>Ends stronger by</th><th>2</th><th>5</th><th>10</th><th>20</th></tr></thead><tbody><tr><td>Lost on first pass</td><td>29%</td><td>11%</td><td>5.1%</td><td>2.5%</td></tr></tbody></table>
+<p class="cap"><b>Table 2.</b> From Equation 2.</p>
+<p>To check it, I ran 4,000 particles with the ends 10 times stronger, and 4.9% got out. Then collisions knock more of them into the gap, so it keeps leaking. Stronger ends help, but it never gets to zero.</p></div></section>
+<div class="grid"><figure><img src="/img/bottle.webp" alt="Black particle paths bunched in the middle of a magnetic bottle. Eight red paths run out through the ends." width="2000" height="1380" loading="lazy"><figcaption><b>Figure 1.</b> Simulated paths of 150 charged particles in a magnetic bottle. The 8 in red escaped. Gray lines are the magnetic field. The height is stretched about three times. Simulated in Python with NumPy and SciPy, drawn with Matplotlib.</figcaption></figure></div>
+<section class="grid part"><h2>2. Plasma ring</h2><div class="t"><p>My main design was a ring of uranium plasma with cold hydrogen running through the middle. I picked a field-reversed configuration, because that kind of ring holds itself together and has no ends to leak from.<a class="ref" href="#ref-2" aria-label="Reference 2">[2]</a></p>
+<p>But the middle isn't open. The magnetic field closes over both ends, so the hydrogen has no way through. I had designed the whole engine around that.</p></div></section>
+<div class="grid"><figure><img src="/img/ring.webp" alt="A round plasma seen from the side. Two dark pressure peaks sit above and below a pale center. A red stream from the left stops at the closed edge." width="2000" height="1380" loading="lazy"><figcaption><b>Figure 2.</b> The simplest exact solution for this kind of plasma, seen from the side. Darker means higher pressure. Red is where the hydrogen was supposed to go in. Real ones are longer than this. Calculated in Python with NumPy, drawn with Matplotlib.</figcaption></figure></div>
+<section class="grid part more"><div class="t"><p>I can see two ways around it. The hydrogen could flow around the outside of the ring. Or the ring could have a real hole with a column of magnets through it, like a tokamak, but then something solid sits in the hottest part of the engine. I haven't modeled either one.</p></div></section>
+<section class="grid part"><h2>3. Radio waves</h2><div class="t"><p>A strong radio field pushes charged particles away from where it's strongest. For a particle with charge q and mass m, the barrier is</p>
+<p class="eqn"><span>U = q<sup>2</sup> E<sup>2</sup> &divide; (4 m &omega;<sup>2</sup>)</span><span class="soft">(3)</span></p>
+<p>where E is the strength of the field and &omega; is 2&pi; times its frequency. At 1 million volts per meter and 1 MHz, that's about 2,600 electronvolts for uranium. The hot uranium only has about 4. The pieces from a split atom have about ten million times more than that, so on paper the uranium stays in and the waste flies out.</p>
+<p>But plasma this dense acts like a mirror.<a class="ref" href="#ref-1" aria-label="Reference 1">[1]</a> At 1,000 atmospheres it reflects everything below about 77 THz, which is infrared, and the waves only get about 0.6 micrometers in. If I raise the frequency until they get through, the barrier drops to less than a billionth of an electronvolt. The filter could only work in a thin layer at the edge, and I haven't worked out what that layer looks like.</p></div></section>
+<section class="grid part"><h2>4 and 5. Magnets</h2><div class="t"><p>Uranium is very slightly magnetic, so I checked if a steady magnet could hold it up before it turns into plasma. A 20 tesla magnet with a steep field only pulls with 68% of its weight, so that isn't enough.</p>
+<p>A fast-changing field does work. It makes currents in the metal and those currents push back. To float a pool of liquid with density &rho; and depth h, you need</p>
+<p class="eqn"><span>B = &radic;<span class='root'>2 &mu;<sub>0</sub> &rho; g h</span></span><span class="soft">(4)</span></p>
+<p>For 5 cm of liquid uranium that's only about 0.15 tesla. That could help start the engine, but it won't hold the uranium once it's plasma.</p></div></section>
+<section class="grid part"><h2>All five together</h2><div class="t"><table><thead><tr><th>Method</th><th>What happened</th></tr></thead><tbody><tr><td>Magnetic bottle</td><td>Holds most of it, but leaks out of the ends the whole time</td></tr><tr><td>Plasma ring</td><td>No ends to leak from, but no way through for the hydrogen</td></tr><tr><td>Radio waves</td><td>Strong enough, but can't get into the plasma</td></tr><tr><td>Steady magnet</td><td>Too weak, even for solid uranium</td></tr><tr><td>Fast-changing field</td><td>Works, but only on liquid metal</td></tr></tbody></table>
+<p class="cap"><b>Table 3.</b> The five ways I tried to hold the fuel.</p></div></section>
+<section class="grid part"><h2>What you'd get if it worked</h2><div class="t"><p>My first numbers for the exhaust were wrong. I left out the energy it takes to split hydrogen molecules and strip off their electrons. Above 5,000 K that takes roughly half of all the energy you put in.</p></div></section>
+<div class="grid"><figure id="split"><div class="f p"><svg role="img" aria-label="Share of hydrogen that is split into atoms and share that is ionized, against temperature at 100 atmospheres. Nearly all of it is split by 10,000 kelvin. A quarter is ionized at 20,000 and 85 percent at 30,000."></svg></div><p class="read soft">Move or drag across the chart to read it.</p><figcaption><b>Figure 3.</b> What happens to hydrogen at 100 atmospheres as it heats up. Calculated in Python with SciPy, plotted in JavaScript.</figcaption></figure></div>
+<section class="grid part more"><div class="t"><p>With that fixed, the exhaust is faster and the engine is weaker, because the same power now heats a lot less hydrogen.</p>
+<table><thead><tr><th>Hydrogen</th><th>Flow</th><th>First thrust</th><th>Corrected</th></tr></thead><tbody><tr><td>10,000 K</td><td>0.24 kg/s</td><td>9.8 kN</td><td>4.8&ndash;6.9 kN</td></tr><tr><td>30,000 K</td><td>0.040 kg/s</td><td>5.7 kN</td><td>1.9&ndash;2.8 kN</td></tr><tr><td>50,000 K</td><td>0.028 kg/s</td><td>4.4 kN</td><td>1.8&ndash;2.4 kN</td></tr></tbody></table>
+<p class="cap"><b>Table 4.</b> Thrust at 100 MW. The range is how much of the splitting energy the nozzle gives back. The flow is the corrected one.</p>
+<p>At 50,000 K it pushes with about the weight of 200 kg. So it couldn't lift off from the ground, but it could still be useful in space. I wrote more about that in <a href="/orbit/">getting to orbit</a>.</p></div></section>
+<div class="grid"><figure id="isp"><div class="f p"><svg role="img" aria-label="Specific impulse against hydrogen temperature. At 50,000 kelvin the first pass gave 4,631 seconds and the corrected range is 6,539 to 8,609."></svg></div><p class="read soft">Move or drag across the chart to read it.</p><figcaption><b>Figure 4.</b> Specific impulse against hydrogen temperature. The red band is how much of the splitting energy the nozzle gives back. Calculated in Python with SciPy, plotted in JavaScript.</figcaption></figure></div>
+<section class="grid part"><h2>Keeping the reaction going</h2><div class="t"><p>Holding the fuel isn't the only problem. Even at 1,000 atmospheres, the plasma is so thin that a fast neutron goes about 120 meters before it splits another atom. In solid uranium it goes 19 centimeters.<a class="ref" href="#ref-3" aria-label="Reference 3">[3]</a> The reaction dies unless a thick wall around the engine slows the neutrons down and sends them back.</p>
+<p>It also means the fuel you burn and the fuel you need are very different amounts. A round trip to the Moon with a 30 ton ship burns 73 to 170 grams. Keeping the reaction going takes far more than the 1 kg I had planned on.</p></div></section>
+<section class="grid part"><h2>Mistakes I fixed</h2><div class="t"><ul><li>I had a 1 gigawatt engine burning 12 grams of uranium a second. It's actually 12 milligrams, so one kilogram lasts about 23 hours and not 22 minutes.</li>
+<li>I thought more pressure would make the plasma easier to hold. Equation 1 says the opposite.</li></ul></div></section>
+<section class="grid part"><h2>Conclusion</h2><div class="t"><p>None of the five holds uranium plasma on its own. My main design failed on its shape, because I ran the hydrogen through a hole that isn't there. Even with a better shape, 1 kg of fuel is nowhere near enough to keep the reaction going, so the engine would have to be a lot bigger and heavier than the one I drew.</p></div></section>
+<section class="grid part"><h2>Still open</h2><div class="t"><p>The next step is to take a published gas-core reactor result, run it in proper neutron software and see if I get the same answer. I haven't done that yet, so treat the engine numbers as rough.</p></div></section>
+<section class="grid part"><h2>References</h2><div class="t"><ol class="refs"><li id="ref-1">F. F. Chen, <i>Introduction to Plasma Physics and Controlled Fusion</i>, 3rd ed. Springer (2016). <a href="https://doi.org/10.1007/978-3-319-22309-4">doi.org/10.1007/978-3-319-22309-4</a></li><li id="ref-2">M. Tuszewski, "Field reversed configurations," <i>Nuclear Fusion</i> 28(11), 2033&ndash;2092 (1988). <a href="https://doi.org/10.1088/0029-5515/28/11/008">doi.org/10.1088/0029-5515/28/11/008</a></li><li id="ref-3">D. A. Brown et al., "ENDF/B-VIII.0: the 8th major release of the nuclear reaction data library," <i>Nuclear Data Sheets</i> 148, 1&ndash;142 (2018). <a href="https://doi.org/10.1016/j.nds.2018.02.001">doi.org/10.1016/j.nds.2018.02.001</a></li></ol></div></section>
+</main>
+<footer class="grid end"><p class="soft">If you want to collaborate or you find a mistake, <a href="mailto:hello@deeplabs.me">email me</a>.</p>
+<p class="n"><span class="soft">Next</span><br><a href="/magnets/">Can a magnet line up a superconductor?</a></p></footer>
+<script src="/js/data.js?v=18"></script>
+<script src="/js/site.js?v=18"></script>
+</body>
+</html>

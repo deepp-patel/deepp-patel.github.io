@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can you hold a vacuum open with gas? | Deep Patel</title>
+<meta name="description" content="Why a vacuum held open by gas can't out-lift a balloon, whatever shape it is.">
+<meta property="og:title" content="Can you hold a vacuum open with gas? | Deep Patel">
+<meta property="og:description" content="Why a vacuum held open by gas can't out-lift a balloon, whatever shape it is.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://deeplabs.me/vacuum/">
+<meta property="og:image" content="https://deeplabs.me/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://deeplabs.me/vacuum/">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Deep Patel" href="/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&display=swap">
+<link rel="stylesheet" href="/site.css?v=18">
+</head>
+<body>
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="top" aria-label="Main"><a href="/">Deep Patel</a><span><a href="/#failure-modes">Failure modes</a><a href="/#thought-experiments">Thought experiments</a><a href="mailto:hello@deeplabs.me">Email</a></span></nav>
+<main id="text">
+<header class="grid title"><div><h1>Can you hold a vacuum open with gas?</h1><p class="a">Yes, but it will never lift more than a balloon.</p></div><p class="d soft">December 2026, 4 minute read</p></header>
+<section class="grid part essay"><div class="t"><p>A vacuum would be the best lifting gas there is, because it weighs nothing. At sea level, a cubic meter of it lifts 1.23 kg. Helium lifts 1.06.</p>
+<p>The problem is the air outside, which pushes on every square meter with about 10 tons. In 1670 <a href="https://airandspace.si.edu/collection-objects/lanas-aeronautic-machine/nasm_A20140516000">Francesco Lana de Terzi</a> drew a ship hanging from four copper balls with the air pumped out of them. Balls thin enough to float would have been crushed. As far as I can find, no vacuum balloon has ever flown.</p>
+<p>I had an idea for getting around this in my <a href="/airship/">airship project</a>. It can hold a vacuum, but it can't beat a balloon, and the reason turned out to apply to every shape and not only mine.</p>
+<h2>The idea</h2>
+<p>When air crushes a thin shell, the material usually isn't too weak. The shell buckles, like an empty can. Fabric doesn't have that problem because it only ever pulls. So I wanted walls made of two layers of fabric, tied together with threads, with high-pressure gas between them. The gas pushes the layers apart, everything goes tight, and the chamber in the middle stays open with nothing in it.</p>
+<p>I later found patents for walls like this going back to 1912.</p>
+<h2>How much gas it takes</h2>
+<p>Picture a ball built this way, cut in half. The air outside pushes the two halves together over the whole circle. The fabric pulls them together too, because pulling is all it can do. The only thing pushing them apart is the gas in the wall, and it only has a ring to push on. A thinner wall means a smaller ring, so the gas needs more pressure.</p></div></section>
+<div class="grid"><figure><img src="/img/gas.webp" alt="Three round walls cut in half, from thick and pale to thin and dark" width="2000" height="683" loading="lazy"><div class="marks three soft"><span><b>1.3 atm</b><br>1.17 times the gas</span><span><b>2.0 atm</b><br>1.29 times the gas</span><span><b>5.3 atm</b><br>1.43 times the gas</span></div><figcaption>Three walls that can hold the same vacuum, calculated from the balance of forces. Darker means higher pressure. The second number compares the gas in the wall with what it would take to fill the whole ball, chamber included, at normal pressure. Calculated in Python with NumPy, drawn with Matplotlib.</figcaption></figure></div>
+<section class="grid part essay"><div class="t"><p>Good fiber can take that pressure. The trouble is how much gas it is. The wall on the right is only 27% of the ball, but it holds 1.43 times as much gas as it would take to fill the whole ball with normal air. The thick wall does better, at 1.17. It only gets down to 1 when there's no chamber left.</p>
+<p>So if the walls are full of air, the ball weighs more than the air it pushes aside. It sinks before you've counted any of the fabric.</p>
+<h2>Every other shape</h2>
+<p>Then I wanted to know if some other design gets around it, with more layers, or lots of small cells, or the threads running a different way. None of them do.</p>
+<p>The reason goes back to James Clerk Maxwell. Take any structure that's holding still. Multiply every pull in it by the length it acts over, do the same for every push, and subtract one total from the other. The answer depends only on what is pushing on the structure from outside. Here that's the atmosphere, squeezing it from every side, so there has to be a certain amount of push inside to hold it off.</p>
+<p>Fabric and thread can only pull, so all the push has to come from the gas, and it has to make up for their pulling too. When you work it out for the whole thing, chamber included, the shape drops out and you're left with this:</p>
+<p class="eq"><span>gas pressure &times; gas volume &nbsp;&ge;</span>&nbsp; <span>air pressure &times; total volume</span></p>
+<p>At a given temperature, pressure times volume tells you how much gas you have. So a vacuum held open by gas always has at least as much gas in it as a plain balloon of the same size.</p>
+<table><thead><tr><th>Gas in the walls</th><th>The best it can do, before the weight of the fabric</th></tr></thead><tbody><tr><td>Air</td><td>No lift at all</td></tr><tr><td>Helium</td><td>The same as a helium balloon</td></tr><tr><td>Hydrogen</td><td>The same as a hydrogen balloon</td></tr><tr><td>Hot air</td><td>The same as a hot air balloon</td></tr></tbody></table>
+<p>Stronger fiber doesn't change any of this. It only makes the fabric lighter.</p>
+<h2>How sure I am</h2>
+<p><a href="https://arxiv.org/abs/physics/0610222">Barton</a> worked this out for a cylinder in 2008, and a small model he built did hold a partial vacuum. I haven't found the version for any shape written down anywhere. I also simulated the fabric wall on its own, without using this rule, and it agrees. I'd still want a structural engineer to go through it.</p>
+<h2>What could still float</h2>
+<p>To beat a balloon you need something inside that can push back without weighing much, and it can't be a gas. That means a solid, and a solid can buckle again. <a href="https://arxiv.org/abs/1903.05171">Akhmeteli and Gavrilin</a> have a design with very thin, stiff skins on a honeycomb core. In my numbers a perfect shell like that weighs half as much as the air it pushes aside, so it floats. Once I allow for real flaws, a safety margin and skins thick enough to make, it weighs 1.3 times as much and sinks.</p>
+<p>All of this is only about lift. A tank like mine can still make a ship heavier or lighter when you need it to, as long as you can carry the extra weight. That's what the second design in my airship project does.</p></div></section>
+</main>
+<footer class="grid end"><p class="soft">If you want to collaborate or you find a mistake, <a href="mailto:hello@deeplabs.me">email me</a>.</p>
+<p class="n"><span class="soft">Next</span><br><a href="/orbit/">Is a violent launch the only way to get to orbit?</a></p></footer>
+</body>
+</html>

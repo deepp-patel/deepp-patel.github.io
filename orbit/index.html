@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is a violent launch the only way to get to orbit? | Deep Patel</title>
+<meta name="description" content="What it takes to get a big ship to orbit slowly, and how gentle a launch can be.">
+<meta property="og:title" content="Is a violent launch the only way to get to orbit? | Deep Patel">
+<meta property="og:description" content="What it takes to get a big ship to orbit slowly, and how gentle a launch can be.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://deeplabs.me/orbit/">
+<meta property="og:image" content="https://deeplabs.me/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://deeplabs.me/orbit/">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Deep Patel" href="/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&display=swap">
+<link rel="stylesheet" href="/site.css?v=18">
+</head>
+<body>
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="top" aria-label="Main"><a href="/">Deep Patel</a><span><a href="/#failure-modes">Failure modes</a><a href="/#thought-experiments">Thought experiments</a><a href="mailto:hello@deeplabs.me">Email</a></span></nav>
+<main id="text">
+<header class="grid title"><div><h1>Is a violent launch the only way to get to orbit?</h1><p class="a">No. It can be a lot gentler, but it can't be slow.</p></div><p class="d soft">December 2026, 5 minute read</p></header>
+<section class="grid part essay"><div class="t"><p>In November I was looking at a picture of a huge ship hovering over Earth, and I wanted to know if physics would ever allow it. I was thinking of something 300 meters wide and 1,000 meters long that lifts off slowly, leaves the atmosphere and goes to the Moon.</p>
+<p>Every rocket we launch gets to orbit by accelerating hard for about ten minutes. So the question I started with was: is violently accelerating the only way to get there?</p>
+<h2>Going up is the easy part</h2>
+<p>The space station is about 400 km up. Lifting one kilogram that high takes 3.7 megajoules. Getting the same kilogram to the station's speed, 7.7 km a second, takes 29. So the climb is only about 11% of the energy.</p>
+<p>You can't skip the speed, because there is still plenty of gravity up there. At 400 km it's 89% as strong as on the ground. The station is falling the whole time, but it moves sideways so fast that it keeps missing the Earth. If you took an elevator up to 400 km and stepped off, you'd be back in the atmosphere in a little over four minutes.</p></div></section>
+<div class="grid"><figure><div class="f lab"><img src="/img/falling.webp" alt="The Earth drawn to scale. Nine black paths start above it and curve down to the ground, and one red path goes all the way around" width="2000" height="1380" loading="lazy"><span style="left:71%;top:14%">Up to 7.45 km/s<br>comes back down</span><span class="red" style="left:71%;top:62%">7.7 km/s<br>stays up</span></div><figcaption>What happens if you let go of something 400 km up at different sideways speeds, in simulation. Drawn to scale, ignoring air. The slowest one starts with no sideways speed and falls straight down. Flight paths simulated in Python with SciPy, globe rendered with NumPy, lines drawn with Matplotlib, coastlines from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</figcaption></figure></div>
+<section class="grid part essay"><div class="t"><h2>Floating up first</h2>
+<p>My next idea was to cheat. Float up above 99% of the atmosphere like an airship, then start the engine from there. I thought most of a rocket's fuel went into getting through the air.</p>
+<p>It doesn't. I simulated a launch into a 200 km orbit from the ground, and then from 30 km up. From the ground, the engine has to add 9.4 km a second in total, and less than 0.1 of that is lost to drag. Starting from 30 km brings it down to 9.1. That saves about 3%, and you'd need an airship that can carry a fully fueled rocket to 30 km.</p>
+<p>JP Aerospace has been working on <a href="https://lynceans.org/wp-content/uploads/2022/03/JP-Aerospace_High-altitude-airships-compressed.pdf">a different version</a>, where the airship itself keeps speeding up for days until it's in orbit. I haven't simulated that one. The hard part looks like drag at very high speed.</p>
+<h2>What going slowly costs</h2>
+<p>Until you're in orbit, something has to hold you up. An airship gets that from the air for free. A rocket has to burn fuel for it, and it loses 9.8 meters a second of speed for every second it spends holding itself up, even if it isn't moving. The slower you climb, the longer you pay for that.</p>
+<table><thead><tr><th>Climbing speed</th><th>Time to 100 km</th><th>Fuel, share of liftoff weight</th></tr></thead><tbody><tr><td>3,000 km/h</td><td>2 minutes</td><td>23%</td></tr><tr><td>1,000 km/h</td><td>6 minutes</td><td>55%</td></tr><tr><td>300 km/h</td><td>20 minutes</td><td>93%</td></tr><tr><td>100 km/h</td><td>1 hour</td><td>99.96%</td></tr></tbody></table>
+<p class="cap">Going straight up at a steady speed on hydrogen and oxygen. At the top you still have no sideways speed, so you'd fall back down.</p>
+<p>Power is a problem too. Say the ship I was picturing weighs 100,000 tons, about the same as a big aircraft carrier. Just holding it up with a solid-fuel nuclear engine takes about 4.3 terawatts. <a href="https://ember-energy.org/latest-insights/global-electricity-review-2026/">All the electricity the world uses</a> averages out to about 3.6.</p>
+<h2>How gentle it can be</h2>
+<p>So it has to be fast, but I don't think it has to be violent. I ran the launch again with a limit on how hard the engine can push the whole way up.</p></div></section>
+<div class="grid"><figure><div class="f lab"><img src="/img/launch.webp" alt="The Earth from space, with four black launch paths and a longer red one curving up from Florida into the same orbit" width="2000" height="1380" loading="lazy"><span class="up" style="left:30.1%;top:28.3%">3 g<br>5 min</span><span class="up mid" style="left:37.6%;top:27.6%">2 g<br>8 min</span><span class="up mid" style="left:45.6%;top:28%">1.5 g<br>11 min</span><span class="up mid" style="left:54%;top:29%">1.2 g<br>16 min</span><span class="up red" style="left:62.6%;top:31.8%">1.1 g<br>21 min</span></div><figcaption>The same launch at five different limits, drawn as if it left from Florida. At 3 g you'd feel three times your normal weight, and at 1.1 g only a little more than normal. They all end up in the same orbit, which is the gray line. The gentlest one, in red, takes four times as long as the 3 g one and covers 3,500 km on the way up. Heights are stretched four times so you can see them. Made the same way as the first picture.</figcaption></figure></div>
+<section class="grid part essay more"><div class="t"><table><thead><tr><th>Limit</th><th>Minutes to orbit</th><th>Speed added, km/s</th><th>Left for all but fuel</th></tr></thead><tbody><tr><td>3 g</td><td>5</td><td>8.9</td><td>13%</td></tr><tr><td>2 g</td><td>8</td><td>9.2</td><td>13%</td></tr><tr><td>1.5 g</td><td>11</td><td>9.9</td><td>11%</td></tr><tr><td>1.2 g</td><td>16</td><td>11.5</td><td>7%</td></tr><tr><td>1.1 g</td><td>21</td><td>13.4</td><td>5%</td></tr></tbody></table>
+<p class="cap">Hydrogen and oxygen again, with simple steering, one stage and no help from Earth's spin. Real rockets drop empty stages on the way up, so they do better than this. The 9.4 earlier was for a rocket that lifts off slower, at 1.5 times its weight. These push at their limit from the start.</p>
+<p>The Space Shuttle went up to 3 g. At 1.5 g you'd feel one and a half times your normal weight for 11 minutes, and you'd still get to orbit. You pay for it by having less room for everything that isn't fuel. Below about 1.2 g that gets bad quickly.</p>
+<h2>Where slow works</h2>
+<p>Once you're in orbit nothing has to hold you up, so you can push as gently as you want. In 2003 ESA launched <a href="https://www.esa.int/Science_Exploration/Space_Science/SMART-1/SMART-1_overview">SMART-1</a>, which took about 13 months to get from Earth orbit to the Moon. Its engine pushed with 0.07 newtons, which is what 7 grams weighs.</p>
+<p>The <a href="/rocket/">nuclear engine I've been modeling</a> belongs here too. It would make about 2 kilonewtons, so on the ground it could only lift around 200 kg. But if it works, it could give a 100 ton ship that's already in orbit another 3.5 km a second in about two days. That's as much as SMART-1's engine added on its whole trip to the Moon.</p>
+<h2>What I think now</h2>
+<p>I don't think one ship can do all of this. I think it's two. The big one gets built in space and never lands, so its engine can be weak as long as it doesn't use much fuel. The other one carries people and cargo up to it. That one has to be fast, but it can be a lot gentler than what we have now.</p>
+<p>What I don't have is a good way to build the second one at the size I was picturing. That's still open.</p></div></section>
+</main>
+<footer class="grid end"><p class="soft">If you want to collaborate or you find a mistake, <a href="mailto:hello@deeplabs.me">email me</a>.</p>
+<p class="n"><span class="soft">Next</span><br><a href="/vacuum/">Can you hold a vacuum open with gas?</a></p></footer>
+</body>
+</html>
