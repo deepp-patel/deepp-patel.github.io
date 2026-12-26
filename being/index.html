@@ -3,68 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>If you drop a creature into a world it's never seen, can it learn? | Deep Patel</title>
-<meta name="description" content="A simulated creature starts with a blank memory and learns where to find food.">
-<meta property="og:title" content="If you drop a creature into a world it's never seen, can it learn? | Deep Patel">
-<meta property="og:description" content="A simulated creature starts with a blank memory and learns where to find food.">
+<title>If you drop a being into a world it's never seen, can it learn? | Deep Patel</title>
+<meta name="description" content="A simulated being starts with a blank memory and learns where to find food.">
+<meta property="og:title" content="If you drop a being into a world it's never seen, can it learn? | Deep Patel">
+<meta property="og:description" content="A simulated being starts with a blank memory and learns where to find food.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://deeplabs.me/creature/">
+<meta property="og:url" content="https://deeplabs.me/being/">
 <meta property="og:image" content="https://deeplabs.me/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://deeplabs.me/creature/">
+<link rel="canonical" href="https://deeplabs.me/being/">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Deep Patel" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&display=swap">
-<link rel="stylesheet" href="/site.css?v=18">
+<link rel="stylesheet" href="/site.css?v=19">
 </head>
 <body>
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="top" aria-label="Main"><a href="/">Deep Patel</a><span><a href="/#failure-modes">Failure modes</a><a href="/#thought-experiments">Thought experiments</a><a href="mailto:hello@deeplabs.me">Email</a></span></nav>
 <main id="text">
-<header class="grid title"><div><h1>If you drop a creature into a world it's never seen, can it learn?</h1><p class="a">Yes. It got a lot better when I let its old memories fade.</p></div><p class="d soft">December 2026, 5 minute read</p></header>
-<section class="grid part"><h2>The question</h2><div class="t"><p>I wanted to know if a creature with an empty memory can learn a world just by living in it. It gets one life, nobody tells it the right answer, and it never gets to start over.</p></div></section>
-<section class="grid part"><h2>The world</h2><div class="t"><p>There are six bushes and only one has berries. Every so often the berries move to another bush. There's a lookout where the creature can see every bush, and a nest where it sometimes falls asleep and sees nothing. At a bush, it only sees that bush.</p>
+<header class="grid title"><div><h1>If you drop a being into a world it's never seen, can it learn?</h1><p class="a">Yes. It got a lot better when I let its old memories fade.</p></div><p class="d soft">December 2026, 5 minute read</p></header>
+<section class="grid part"><h2>The question</h2><div class="t"><p>I wanted to know if a being with an empty memory can learn a world just by living in it. It gets one life, nobody tells it the right answer, and it never gets to start over.</p></div></section>
+<section class="grid part"><h2>The world</h2><div class="t"><p>There are six bushes and only one has berries. Every so often the berries move to another bush. There's a lookout where the being can see every bush, and a nest where it sometimes falls asleep and sees nothing. At a bush, it only sees that bush.</p>
 <p>It doesn't know any of this at the start. It can move around, it can plan two steps ahead, and it wants to eat. Everything else it has to learn.</p>
 <table><thead><tr><th>Setting</th><th>Value</th></tr></thead><tbody><tr><td>Berries move</td><td>1 step in 10</td></tr><tr><td>Where they go</td><td>Two bushes along 75% of the time, otherwise anywhere</td></tr><tr><td>Falls asleep</td><td>6% chance each step it's awake, for 2 to 6 steps</td></tr><tr><td>Ends up somewhere it didn't choose</td><td>About 4% of moves</td></tr><tr><td>Length of a life</td><td>3,000 steps</td></tr><tr><td>Lives in each test</td><td>200</td></tr></tbody></table>
-<p class="cap"><b>Table 1.</b> The world. The creature isn't told any of these numbers.</p>
-<p>To score it, I ran the same creature with perfect knowledge of the world. That one eats on 78% of the steps it's awake. I count that as 100%.</p></div></section>
-<section class="grid part"><h2>How it learns</h2><div class="t"><p>The creature keeps a belief, which is how likely it thinks each bush is to have the berries. It also keeps a memory, which is a table counting how often the berries went from one bush to another. After every step it uses the memory to update the belief:</p>
+<p class="cap"><b>Table 1.</b> The world. The being isn't told any of these numbers.</p>
+<p>To score it, I ran the same being with perfect knowledge of the world. That one eats on 78% of the steps it's awake. I count that as 100%.</p></div></section>
+<section class="grid part"><h2>How it learns</h2><div class="t"><p>The being keeps a belief, which is how likely it thinks each bush is to have the berries. It also keeps a memory, which is a table counting how often the berries went from one bush to another. After every step it uses the memory to update the belief:</p>
 <p class="eqn"><span>belief(k) &prop; how well k fits what it sees &times; &sum;<sub>j</sub> old belief(j) &times; chance of j&rarr;k</span><span class="soft">(1)</span></p>
 <p>Then it adds what it thinks just happened back into the memory:</p>
 <p class="eqn"><span>memory(j&rarr;k) increases by the chance they just went j&rarr;k</span><span class="soft">(2)</span></p>
 <p>If it saw the berries move, that chance is close to 1 and it learned something real. If it didn't, it spreads one count across all of its guesses.</p></div></section>
 <section class="grid part"><h2>Two of them, live</h2><div class="t"><p>These two are running in your browser right now. They have the same brain and the same world. One keeps every memory at full strength. In the other, old memories fade.</p>
-<p>Each row is a bush. Darker means the creature is more sure the berries are there. The red line is where they really are.</p></div></section>
-<div class="grid"><figure id="life"><div class="pair"><div><h3>Remembers everything</h3><canvas role="img" aria-label="Where the creature that never forgets thinks the berries are"></canvas><p class="read soft o"></p></div><div><h3>Old memories fade</h3><canvas role="img" aria-label="Where the creature with fading memory thinks the berries are"></canvas><p class="read soft o"></p></div></div><div class="ctl"><button class="play" type="button">Pause</button><button class="new" type="button">New lives</button><span class="soft">Speed</span><button type="button" data-v="12">Slow</button><button type="button" data-v="90">Fast</button><button type="button" data-v="600">Whole life</button></div><figcaption><b>Figure 1.</b> What each creature believes, step by step. Runs in your browser in JavaScript.</figcaption></figure></div>
-<section class="grid part"><h2>Where it failed</h2><div class="t"><p>My first creatures stalled at about half. Most of the time the creature can't see the berries, so it guesses where they went. With Equation 2, it then learns from that guess as if it had seen it.</p>
+<p>Each row is a bush. Darker means the being is more sure the berries are there. The red line is where they really are.</p></div></section>
+<div class="grid"><figure id="life"><div class="pair"><div><h3>Remembers everything</h3><canvas role="img" aria-label="Where the being that never forgets thinks the berries are"></canvas><p class="read soft o"></p></div><div><h3>Old memories fade</h3><canvas role="img" aria-label="Where the being with fading memory thinks the berries are"></canvas><p class="read soft o"></p></div></div><div class="ctl"><button class="play" type="button">Pause</button><button class="new" type="button">New lives</button><span class="soft">Speed</span><button type="button" data-v="12">Slow</button><button type="button" data-v="90">Fast</button><button type="button" data-v="600">Whole life</button></div><figcaption><b>Figure 1.</b> What each being believes, step by step. Runs in your browser in JavaScript.</figcaption></figure></div>
+<section class="grid part"><h2>Where it failed</h2><div class="t"><p>My first beings stalled at about half. Most of the time the being can't see the berries, so it guesses where they went. With Equation 2, it then learns from that guess as if it had seen it.</p>
 <p>Early guesses are bad, because it doesn't know anything yet. They went into memory at full strength and stayed there, and every later guess was built on them. By the end it was getting 55% of what it could have. In 38% of the lives it finished under half.</p></div></section>
-<section class="grid part"><h2>Letting old memories fade</h2><div class="t"><p>So I made old memories fade. Before adding a new memory about bush j, the creature shrinks everything it already remembers about that bush:</p>
+<section class="grid part"><h2>Letting old memories fade</h2><div class="t"><p>So I made old memories fade. Before adding a new memory about bush j, the being shrinks everything it already remembers about that bush:</p>
 <p class="eqn"><span>memory(j&rarr;k) &times; (1 &minus; belief(j) &divide; N)</span><span class="soft">(3)</span></p>
 <p>N is about how many new memories it takes for an old one to lose most of its weight. I used 50. It's close to a method in statistics called online EM.<a class="ref" href="#ref-1" aria-label="Reference 1">[1]</a></p>
 <p>It went from 55% to 91%. Out of 200 lives, none finished under half.</p></div></section>
-<div class="grid"><figure id="average"><div class="f p"><svg role="img" aria-label="Average score over a life. The creature that remembers everything levels off near 55 percent. The one whose memories fade reaches 91 percent."></svg></div><figcaption><b>Figure 2.</b> Average of 200 lives each, compared to a creature that knows everything. The black line shows how old the two creatures in Figure 1 are. Simulated in Python, plotted in JavaScript.</figcaption></figure></div>
+<div class="grid"><figure id="average"><div class="f p"><svg role="img" aria-label="Average score over a life. The being that remembers everything levels off near 55 percent. The one whose memories fade reaches 91 percent."></svg></div><figcaption><b>Figure 2.</b> Average of 200 lives each, compared to a being that knows everything. The black line shows how old the two beings in Figure 1 are. Simulated in Python, plotted in JavaScript.</figcaption></figure></div>
 <section class="grid part"><h2>How fast to forget</h2><div class="t"><p>I ran it again with different values of N, in case 50 was just lucky. Anything from 10 to 50 gets above 90%, and the best is around 20 to 35. Forget faster than that and it throws away good memories. Forget slower and the bad early guesses hang around, so by 400 it's most of the way back to never forgetting.</p></div></section>
 <div class="grid"><figure id="sweep"><div class="f p"><svg role="img" aria-label="Score at the end of a life against how many new memories it takes for an old one to fade. It peaks at about 92 percent around 20 to 35 and falls to 61 percent at 400. Never forgetting gives 55 percent."></svg></div><p class="read soft">Move or drag across the chart to read it.</p><figcaption><b>Figure 3.</b> Score over the last 500 steps, for 200 lives at each of nine speeds of forgetting. Simulated in Python, plotted in JavaScript.</figcaption></figure></div>
-<section class="grid part"><h2>What it learned</h2><div class="t"><p>I can also look inside the memory. This is what each creature thinks about how the berries move, after 100, 1,000 and 3,000 steps.</p>
+<section class="grid part"><h2>What it learned</h2><div class="t"><p>I can also look inside the memory. This is what each being thinks about how the berries move, after 100, 1,000 and 3,000 steps.</p>
 <p>The one with fading memories works out that berries mostly stay where they are. The one that remembers everything only learned that for two or three bushes, and never sorted out the rest.</p></div></section>
 <div class="grid"><figure><img src="/img/memory.webp" alt="Seven small grids. The top row stays mostly gray. The bottom row turns into a dark diagonal, close to the real pattern on the right." width="2000" height="1033" loading="lazy"><figcaption><b>Figure 4.</b> Top: remembers everything. Bottom: old memories fade. Right: the real rule. Rows are where the berries were, columns are where they go next, and darker means more likely. Simulated in JavaScript, drawn with Matplotlib.</figcaption></figure></div>
-<section class="grid part"><h2>When fading makes it worse</h2><div class="t"><p>I also ran a careful creature that never learns from a guess. It only learns when it saw where the berries went.</p>
+<section class="grid part"><h2>When fading makes it worse</h2><div class="t"><p>I also ran a careful being that never learns from a guess. It only learns when it saw where the berries went.</p>
 <table><thead><tr><th>Learns from</th><th>Remembers all</th><th>Memories fade</th></tr></thead><tbody><tr><td>Its own guesses</td><td>55%</td><td>91%</td></tr><tr><td>Only what it saw</td><td>83%</td><td>80%</td></tr></tbody></table>
 <p class="cap"><b>Table 2.</b> Score over the last 500 steps, 200 lives each.</p>
 <p>The careful one has no bad guesses to clean up, so fading only makes it lose good ones. The one that guesses and fades still does better, because it gets a lot more to learn from.</p></div></section>
 <section class="grid part"><h2>Changing the rule</h2><div class="t"><p>I also checked what happens when the world changes. I let them live 6,000 steps, and halfway through I changed how the berries move, from two bushes along to one bush back.</p>
 <p>It made almost no difference. The fading one scored 92% over the next 300 steps, the same as when nothing changed. The berries only move about one step in ten, so knowing that they mostly stay put is worth more than knowing where they go.</p></div></section>
-<section class="grid part"><h2>Conclusion</h2><div class="t"><p>A creature that learns from its own guesses and never forgets doesn't work, because it can't tell its early mistakes from things it saw. Forgetting fixes that here. It doesn't show that forgetting always helps, and Table 2 has a case where it hurts.</p>
-<p>The world is also tiny, and I built the planning in myself. The creature doesn't understand what it's doing.</p></div></section>
+<section class="grid part"><h2>Conclusion</h2><div class="t"><p>A being that learns from its own guesses and never forgets doesn't work, because it can't tell its early mistakes from things it saw. Forgetting fixes that here. It doesn't show that forgetting always helps, and Table 2 has a case where it hurts.</p>
+<p>The world is also tiny, and I built the planning in myself. The being doesn't understand what it's doing.</p></div></section>
 <section class="grid part"><h2>Still open</h2><div class="t"><p>I want to try a world that changes often enough for old knowledge to hurt.</p></div></section>
 <section class="grid part"><h2>References</h2><div class="t"><ol class="refs"><li id="ref-1">O. Capp&eacute; and E. Moulines, "On-line expectation&ndash;maximization algorithm for latent data models," <i>Journal of the Royal Statistical Society: Series B</i> 71(3), 593&ndash;613 (2009). <a href="https://doi.org/10.1111/j.1467-9868.2009.00698.x">doi.org/10.1111/j.1467-9868.2009.00698.x</a></li></ol></div></section>
 </main>
 <footer class="grid end"><p class="soft">I used AI to help check the results. If you want to collaborate or you find a mistake, <a href="mailto:hello@deeplabs.me">email me</a>.</p>
 <p class="n"><span class="soft">Next</span><br><a href="/rocket/">How do you hold nuclear fuel that's too hot for any material?</a></p></footer>
-<script src="/js/data.js?v=18"></script>
-<script src="/js/creature.js?v=18"></script>
-<script src="/js/site.js?v=18"></script>
+<script src="/js/data.js?v=19"></script>
+<script src="/js/being.js?v=19"></script>
+<script src="/js/site.js?v=19"></script>
 </body>
 </html>

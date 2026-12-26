@@ -3,10 +3,10 @@
 Deep Patel's website. Plain HTML, CSS and JavaScript with no build step.
 
 - `index.html`: the home page
-- Failure modes, one folder each: `magnets/`, `airship/`, `creature/`, `rocket/`
+- Failure modes, one folder each: `magnets/`, `airship/`, `being/`, `rocket/`
 - Thought experiments, one folder each: `orbit/`, `vacuum/`
 - `site.css`: all styling
-- `js/site.js`: the interactive figures. `js/creature.js`: the creature. `js/data.js`: results exported from the simulations
+- `js/site.js`: the interactive figures. `js/being.js`: the being. `js/data.js`: results exported from the simulations
 - `img/`: pictures rendered from the simulations
 - `feed.xml` and `sitemap.xml`
 

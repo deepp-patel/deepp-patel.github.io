@@ -1,4 +1,4 @@
-/* A small creature that starts with blank memory and learns where food is. */
+/* A small being that starts with blank memory and learns where food is. */
 (function (root) {
   const N = 6, LOOKOUT = 6, NEST = 7, PLACES = 8;
   function rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
