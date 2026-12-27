@@ -57,6 +57,40 @@
       say: s => `<b>${Math.round(s)}% of the air moved:</b> the walls need ${need(s).toFixed(1)} atmospheres and get ${gets(s).toFixed(1)}.` });
   }
 
+  const layers = $("#layers");
+  if (layers) {
+    const panels = 1000 * 2.2 * 17 / (5.5 * 3.6 * .23 * .85 * 3.7), land = n => 1000 / n + panels, N = Array.from({ length: 77 }, (_, i) => 1 + i / 4), r = v => n0(Math.round(v / 10) * 10);
+    chart(layers, { x: [1, 20], y: [0, 4000], xt: [1, 5, 10, 15, 20], yt: [0, 1000, 2000, 3000, 4000], xf: v => v === 20 ? "20 layers" : v, xfSmall: v => v, yf: v => v ? n0(v) + (v === 4000 ? " m\u00b2" : "") : "0", right: 28,
+      lines: [{ name: "Stack and its solar panels", short: "Stack and its panels", p: N.map(n => [n, land(n)]), at: [8, 3080], red: 1 }, { name: "Just the stack", p: N.map(n => [n, 1000 / n]), at: [8, 330] }, { name: "Sunlit greenhouse, one layer", short: "Sunlit greenhouse", p: [[1, 1000], [20, 1000]], at: [8, 1200], dash: 1 }],
+      say: x => { const n = Math.round(x); return `<b>${n} ${n === 1 ? "layer" : "layers"}:</b> the stack covers ${r(1000 / n)} m\u00b2, or ${r(land(n))} with its solar panels. The greenhouse needs 1,000.`; } });
+  }
+
+  // Bars by week: hours a day the greenhouse can't cope, at night and by day.
+  const coping = $("#coping");
+  if (coping) {
+    const w = D.farm, svg = $("svg", coping), read = $(".read", coping), M = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], S0 = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+    let X, on = -1;
+    const h = v => { const r = Math.round(v); return r + (r === 1 ? " hour" : " hours"); };
+    const draw = () => {
+      const W = svg.parentNode.clientWidth - parseFloat(getComputedStyle(svg.parentNode).paddingLeft) * 2, H = Math.max(330, Math.min(480, W * .46)), sm = W < 600, L = sm ? 26 : 34, B = 34, T = 74, bw = (W - L) / 52;
+      X = k => L + k * bw; const Y = v => H - B - v / 14.4 * (H - B - T);
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.style.height = H + "px";
+      const box = (x, y, a, b, c, o = 1) => `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${a.toFixed(1)}" height="${Math.max(0, b).toFixed(1)}" fill="${c}" opacity="${o}"/>`;
+      svg.innerHTML = box(X(27), T - 14, bw * 9, H - B - T + 14, "#fff") + `<text x="${X(31.5)}" y="${T + 5}" text-anchor="middle">Left empty</text>` +
+        [0, 3, 6, 9, 12].map(v => `<path d="M${L} ${Y(v)}H${W}" stroke="#d6d6d6"/><text x="0" y="${Y(v) + 5}" style="fill:${SOFT}">${v}</text>`).join("") +
+        w.map(([n, d], k) => box(X(k) + bw * .1, Y(n), bw * .8, Y(0) - Y(n), RED, on < 0 || on === k ? 1 : .35) + box(X(k) + bw * .1, Y(n + d), bw * .8, Y(n) - Y(n + d), INK, on < 0 || on === k ? 1 : .35)).join("") +
+        M.map((m, i) => sm && i % 3 ? "" : `<text x="${X(S0[i] / 7)}" y="${H - 6}" style="fill:${SOFT}">${m.slice(0, 3)}</text>`).join("") +
+        `<text x="0" y="14">Hours a day too warm or humid inside</text>` + box(0, 32, 12, 12, RED) + `<text x="19" y="43">At night</text>` + box(96, 32, 12, 12, INK) + `<text x="115" y="43">During the day</text>`;
+    };
+    const move = e => {
+      on = Math.min(51, Math.max(0, Math.floor((e.clientX - svg.getBoundingClientRect().left - X(0)) / (X(1) - X(0)))));
+      const [n, d] = w[on], t = new Date(Date.UTC(2021, 0, 1 + on * 7));
+      read.innerHTML = `<b>Week of ${M[t.getUTCMonth()]} ${t.getUTCDate()}:</b> ` + (n + d < .5 ? "no trouble." : `about ${h(n)} a night${d >= .5 ? ` and ${h(d)} by day` : ""}.`); draw();
+    };
+    svg.style.touchAction = "pan-y"; svg.addEventListener("pointermove", move); svg.addEventListener("pointerdown", move); svg.addEventListener("pointerleave", () => { on = -1; draw(); });
+    new ResizeObserver(draw).observe(svg.parentNode); draw();
+  }
+
   const split = $("#split");
   if (split) {
     const { T, mol, ion } = D.split;

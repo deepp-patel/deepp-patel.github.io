@@ -3,7 +3,7 @@
 Deep Patel's website. Plain HTML, CSS and JavaScript with no build step.
 
 - `index.html`: the home page
-- Failure modes, one folder each: `magnets/`, `airship/`, `organism/`, `rocket/`
+- Failure modes, one folder each: `magnets/`, `airship/`, `organism/`, `farm/`, `rocket/`
 - Thought experiments, one folder each: `orbit/`, `vacuum/`
 - `site.css`: all styling
 - `js/site.js`: the interactive figures. `js/organism.js`: the organism. `js/data.js`: results exported from the simulations
